@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \":*)",
+      "Bash(python -c \"from app.services.action_engine import get_action_cards; print\\(''OK''\\)\")",
+      "Bash(python -c \"from app.main import app; print\\(''Backend OK — routers:'', [r.path for r in app.routes if hasattr\\(r, ''path''\\)]\\)\")"
+    ]
+  }
+}

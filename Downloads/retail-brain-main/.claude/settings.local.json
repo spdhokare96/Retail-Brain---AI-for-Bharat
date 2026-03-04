@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -lh /c/Users/t_dig/Downloads/retail-brain-main/data/forecasts/*.png)",
+      "Read(//c/Users/t_dig/Downloads/retail-brain-main/**)",
+      "Bash(npx create-vite@latest . --template react-ts)",
+      "Bash(npm install)",
+      "Bash(pip install fastapi uvicorn pydantic pydantic-settings python-dotenv sqlalchemy aiosqlite)",
+      "Bash(timeout 15 python -c \":*)",
+      "Bash(python -c \":*)",
+      "Bash(curl -s http://localhost:8000/api/pricing/elasticity)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f''Elasticity: {len\\(d\\)} products''\\); print\\(json.dumps\\(d[0], indent=2\\)\\)\")",
+      "Bash(curl -s http://localhost:8000/api/forecast/weekly)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(f''Categories: {len\\(d\\)}''\\); [print\\(f''  {c[\"\"category\"\"]}: {len\\(c[\"\"forecasts\"\"]\\)} days''\\) for c in d]\")",
+      "Bash(npx tsc --noEmit)",
+      "Bash(npx vite build)",
+      "Bash(npm install react-leaflet leaflet @types/leaflet)",
+      "Bash(npm install react-leaflet leaflet @types/leaflet --legacy-peer-deps)",
+      "Bash(curl -s http://localhost:8000/api/routes/optimized)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d[''routes''][0][''waypoints''][:2], indent=2\\)\\)\")",
+      "Bash(netstat -ano)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\(''peerDependencies'',{}\\), indent=2\\)\\)\")",
+      "Bash(npm install react-leaflet@4 --legacy-peer-deps)",
+      "Bash(python -c \"from app.routers import actions, retail_data, sentiment, competitor, shelf, voice, onboarding, demo, anomaly; print\\(''All routers imported OK''\\)\")"
+    ]
+  }
+}

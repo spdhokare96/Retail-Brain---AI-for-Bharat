@@ -1,0 +1,2 @@
+# Backend-specific requirements (extends root)
+-r ../requirements.txt

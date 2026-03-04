@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #07080D;
+    --s1: #0D0F18;
+    --s2: #121520;
+    --s3: #181C2A;
+    --border: rgba(255, 255, 255, 0.07);
+    --amber: #F5A623;
+    --amber2: #FFD580;
+    --cyan: #00D4FF;
+    --coral: #FF5F5F;
+    --green: #00E5A0;
+    --purple: #9B6FFF;
+    --text: #EEF0FF;
+    --muted: #5A607A;
+    --muted2: #8892AA;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--s1);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--muted);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted2);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-s1 border border-border rounded-card p-5;
+    transition: box-shadow 0.3s ease;
+  }
+  .card:hover {
+    box-shadow: 0 0 30px rgba(245, 166, 35, 0.08);
+  }
+
+  .glow-amber {
+    box-shadow: 0 0 20px rgba(245, 166, 35, 0.15);
+  }
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.15);
+  }
+  .glow-coral {
+    box-shadow: 0 0 20px rgba(255, 95, 95, 0.15);
+  }
+  .glow-green {
+    box-shadow: 0 0 20px rgba(0, 229, 160, 0.15);
+  }
+
+  .stat-number {
+    @apply font-azeret text-2xl font-semibold tracking-tight;
+  }
+
+  .heading {
+    @apply font-syne font-bold tracking-tight;
+  }
+}

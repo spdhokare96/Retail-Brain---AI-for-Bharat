@@ -1,0 +1,55 @@
+version: "3.9"
+services:
+
+  frontend:
+    build: ../frontend
+    ports: ["5173:5173"]
+    environment:
+      VITE_API_URL: http://localhost:8000
+      VITE_WS_URL: ws://localhost:8000
+    volumes:
+      - ../frontend/src:/app/src
+    depends_on: [backend]
+
+  backend:
+    build: ../backend
+    ports: ["8000:8000"]
+    env_file: ../.env.local
+    volumes:
+      - ../backend:/app
+      - ../data:/app/data
+      - ../models:/app/models
+      - ../scripts:/app/scripts
+    depends_on: [postgres, redis]
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker:
+    build: ../backend
+    env_file: ../.env.local
+    depends_on: [postgres, redis]
+    volumes:
+      - ../data:/app/data
+      - ../models:/app/models
+      - ../scripts:/app/scripts
+    command: celery -A app.tasks.celery_app worker --loglevel=info -Q default,ml,news
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: retailbrain
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports: ["5432:5432"]
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata:/data
+    ports: ["6379:6379"]
+
+volumes:
+  pgdata:
+  redisdata:
